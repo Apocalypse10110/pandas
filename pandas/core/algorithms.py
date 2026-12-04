@@ -367,9 +367,10 @@ def unique(values):
 
     Parameters
     ----------
-    values : 1d array-like
-        The input array-like object containing values from which to extract
-        unique values.
+    values : Series, Index, ExtensionArray, np.ndarray or NumpyExtensionArray
+        The input containing values from which to extract unique values.
+        Lists and tuples are not accepted; wrap them in one of the supported
+        types first, for example ``np.asarray(values)``.
 
     Returns
     -------
@@ -385,8 +386,8 @@ def unique(values):
           :class:`NumpyExtensionArray`), the result is an
           :class:`ExtensionArray` of the same dtype.
         * :class:`numpy.ndarray` : for any other input (a NumPy-dtype
-          :class:`Series`, a :class:`numpy.ndarray`, or any other 1-D
-          array-like), the result is a :class:`numpy.ndarray`.
+          :class:`Series` or a :class:`numpy.ndarray`), the result is a
+          :class:`numpy.ndarray`.
 
     See Also
     --------
